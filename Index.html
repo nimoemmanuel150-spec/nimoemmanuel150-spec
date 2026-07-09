@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+    <div class="login-container">
+
+        <div class="logo">
+            <img src="logo.png" alt="Nimo Gaming Hub">
+            <h1>🎮 Nimo Gaming Hub</h1>
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username or Email</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username or email"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Stops the page from refreshing immediately
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            // 1. Validation Checks
+            if (username === "" || password === "") {
+                alert("Please fill in all fields.");
+                return; // Stops execution if invalid
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return; // Stops execution if invalid
+            }
+
+            // 2. Success Feedback
+            alert("Login successful! Welcome, " + username);
+            
+            // 3. Redirect to the next page
+            // Change "dashboard.html" to whatever your next page is named (e.g., "home.html", "game.html")
+            window.location.href = "Login.html"; 
+        });
+    </script>
+</body>
+</html>
